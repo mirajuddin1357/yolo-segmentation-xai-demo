@@ -177,8 +177,7 @@ def main():
         cmap = st.selectbox("Heatmap Colormap", list(COLORMAP_MAP.keys()), index=0)
         alpha = st.slider("Overlay Opacity", 0.1, 0.9, 0.50, 0.05)
 
-        st.markdown("---")
-        analyze = st.button("Run Analysis", type="primary", width='stretch')
+
 
     # Image Input
     up_col, sample_col = st.columns([4, 1])
@@ -189,6 +188,8 @@ def main():
         )
     with sample_col:
         use_sample = st.button("Use Sample", width='stretch')
+
+    analyze = st.button("Run Analysis", type="primary", use_container_width=True)
 
     if "img" not in st.session_state:
         st.session_state.img = None
